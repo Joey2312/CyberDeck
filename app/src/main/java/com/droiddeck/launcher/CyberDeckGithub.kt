@@ -22,7 +22,7 @@ import java.net.URL
 object CyberDeckGithub {
     const val REPO = "Joey2312/CyberDeck"
     /** Bump with every release; the release tag is "v$VERSION" and carries CyberDeck.apk. */
-    const val VERSION = "1.0.0"
+    const val VERSION = "1.0.1"
     const val CRASH_FILE = "cyberdeck-last-crash.txt"
     private const val APK = "CyberDeck.apk"
     private const val PREFS = "cyberdeck_github"

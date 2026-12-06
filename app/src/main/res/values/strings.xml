@@ -400,6 +400,7 @@
     <string name="games_run">Run a local game</string>
     <string name="games_run_title">Run a game from your games folder:</string>
     <string name="games_pick_exe_title">Pick the exe:</string>
+    <string name="games_add_failed">Could not add this game to the library.</string>
     <string name="games_add_unreachable">This location is not available in the session</string>
     <string name="mode_added_exe_check">Check this exe</string>
     <string name="wincomp_title">Windows components</string>

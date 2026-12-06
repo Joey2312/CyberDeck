@@ -34,6 +34,8 @@ ndk=${NDK_VERSION:-$(ls "${ANDROID_HOME:-$LOCALAPPDATA/Android/Sdk}/ndk" | sort 
 (cd "$repo" && ./gradlew -PskipRust=true -PndkVersion="$ndk" -PpythonExecutable="$python" :app:assembleRelease \
   -x buildVkBridgeServer -x verifyRuntimeInputs -x lintVitalRelease -x lintVitalAnalyzeRelease)
 local_apk=$(ls "$repo"/app/build/outputs/apk/release/*.apk | head -1)
+config=$(find "$repo/app/build/generated" -path "*release*" -name BuildConfig.java | head -1)
+! grep -q 'PACK_.*_SHA256 = ""' "$config" || die "a pack has no checksum in $config: pin it in tools/cyberdeck/packs.env"
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

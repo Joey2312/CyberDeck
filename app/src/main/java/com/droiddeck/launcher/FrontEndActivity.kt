@@ -588,8 +588,8 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
             }
             ui.post {
                 if (game == null) {
-                    if (result is com.droiddeck.launcher.frontend.AddedGames.AddResult.Unreachable)
-                        android.widget.Toast.makeText(this, R.string.games_add_unreachable, android.widget.Toast.LENGTH_LONG).show()
+                    android.widget.Toast.makeText(this, if (result is com.droiddeck.launcher.frontend.AddedGames.AddResult.Unreachable)
+                        R.string.games_add_unreachable else R.string.games_add_failed, android.widget.Toast.LENGTH_LONG).show()
                     return@post
                 }
                 updateAddedGames(listOf(game.folder.path), then = {
