@@ -30,11 +30,14 @@ object GameEnvironment {
 
     fun defaults(preset: String, forceSsbs: Boolean = false): Map<String, String?> = linkedMapOf<String, String?>(
         "MESA_SHADER_CACHE_DISABLE" to "false",
+        // FEX 2609+ keeps translated code on disk, so later runs stutter less (Proton's ARM builds turn it on too).
+        "FEX_DISKCACHE" to "1",
         "DROIDDECK_ANTICHEAT_OFFLINE" to "1",
         "DOTNET_GCRegionRange" to "800000000",
         "DOTNET_EnableWriteXorExecute" to "0",
     ).apply {
         FexPreset.env(preset).forEach { put(it.substringBefore('='), it.substringAfter('=')) }
+        if (preset == "STABILITY") put("FEX_DISKCACHE", "0")
         if (forceSsbs) put(FORCE_SSBS, "1")
     }
 
