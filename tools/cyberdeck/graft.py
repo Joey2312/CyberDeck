@@ -17,6 +17,10 @@ def ours(name: str) -> bool:
             or (name.startswith("classes") and name.endswith(".dex")))
 
 
+# Features CyberDeck leaves out to stay lighter: Syncthing (save sync), whose tab is removed from NavTabs.ALL.
+DROPPED = {"lib/arm64-v8a/libsyncthingnative.so"}
+
+
 def signature(name: str) -> bool:
     return name.startswith("META-INF/") and name.rsplit(".", 1)[-1] in ("SF", "RSA", "DSA", "EC", "MF")
 
@@ -35,11 +39,11 @@ def main(official_path: str, local_path: str, out_path: str) -> None:
                 written.add(name)
         for info in official.infolist():
             name = info.filename
-            if signature(name) or ours(name) or name in written:
+            if signature(name) or ours(name) or name in written or name in DROPPED:
                 continue
             out.writestr(info, official.read(info), compress_type=info.compress_type)
             written.add(name)
-    missing = [n for n in official_names if not signature(n) and not ours(n) and n not in written]
+    missing = [n for n in official_names if not signature(n) and not ours(n) and n not in written and n not in DROPPED]
     assert not missing, missing
     print(f"grafted: {len(written)} entries")
 

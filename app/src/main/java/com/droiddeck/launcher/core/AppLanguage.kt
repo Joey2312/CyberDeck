@@ -9,11 +9,8 @@ import java.util.Locale
 object AppLanguage {
     const val SYSTEM = ""
 
-    val supported: List<String> = listOf(
-        "en", "id", "ms", "cs", "da", "de", "es", "es-419", "fr", "it", "hu", "nl", "nb", "pl",
-        "pt-BR", "pt-PT", "ro", "fi", "sv", "vi", "tr", "el", "bg", "ru", "uk", "ar", "hi", "th",
-        "ja", "ko", "zh-CN", "zh-TW", "zh-HK",
-    )
+    // CyberDeck ships in English only (smaller app); DroidDeck's translations are in its own repository.
+    val supported: List<String> = listOf("en")
 
     private const val PREFS = "language"
     private const val KEY = "app_language"

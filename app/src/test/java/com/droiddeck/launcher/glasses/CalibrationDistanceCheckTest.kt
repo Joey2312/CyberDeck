@@ -15,16 +15,6 @@ class CalibrationDistanceCheckTest {
     private val context get() = RuntimeEnvironment.getApplication()
     private fun board(z: Float)=List(24) { i -> SpatialVector((i%4-1.5f)*.03f,(i/4-2.5f)*.03f,z) }
 
-    @Test
-    @Config(qualifiers = "fr")
-    fun rejectedCaptureExplainsTheProblemInTheSelectedLanguage() {
-        val result = CalibrationDistanceCheck.evaluate(context, .3048f, 3, null)
-        assertFalse(result.accepted)
-        assertEquals(context.getString(R.string.spatial_distance_corners, 3), result.message)
-        assertFalse(result.message.contains("checkerboard corners detected"))
-        assertTrue(result.message.contains("3 / 24"))
-    }
-
     @Test fun missingAndPartialBoardsExplainVisibilityRatherThanDistance() {
         for (count in listOf(0,12,23)) {
             val result=CalibrationDistanceCheck.evaluate(context,.508f,count,null)
