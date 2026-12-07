@@ -771,6 +771,9 @@ private fun GameMoreMenu(g: Library.SteamGame, a: FrontEndActions) {
         AnchoredMenu(open, onDismiss = { open = false }, title = stringResource(R.string.game_more), compact = true) { first ->
             var lead: FocusRequester? = first
             fun take(): FocusRequester? = lead.also { lead = null }
+            if (g.library == Library.ADDED) g.gameFiles?.takeIf { it.isDirectory }?.let { dir ->
+                MenuItem(stringResource(R.string.winlator_play), checked = false, focusRequester = take()) { open = false; com.droiddeck.launcher.Winlator.play(ctx, dir, g.name) }
+            }
             g.gameFiles?.takeIf { it.isDirectory }?.let { dir -> MenuItem(stringResource(R.string.games_files), checked = false, focusRequester = take()) { open = false; a.onBrowseFiles(dir) } }
             g.protonPrefix?.takeIf { it.isDirectory }?.let { dir -> MenuItem(stringResource(R.string.games_prefix), checked = false, focusRequester = take()) { open = false; a.onBrowseFiles(dir) } }
             MenuItem(stringResource(R.string.game_shortcut_add), checked = false, focusRequester = take()) { open = false; a.onGameShortcut(g) }

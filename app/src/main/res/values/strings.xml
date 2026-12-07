@@ -400,6 +400,10 @@
     <string name="games_run">Run a local game</string>
     <string name="games_run_title">Run a game from your games folder:</string>
     <string name="games_pick_exe_title">Pick the exe:</string>
+    <string name="winlator_play">Play with Winlator</string>
+    <string name="winlator_missing">Install Winlator Cmod first. Its download page is opening.</string>
+    <string name="winlator_outside_download">Winlator can only reach games inside %1$s (its D: drive). Move the game folder there.</string>
+    <string name="winlator_failed">Could not start Winlator: %1$s</string>
     <string name="games_add_failed">Could not add this game to the library.</string>
     <string name="games_add_unreachable">This location is not available in the session</string>
     <string name="mode_added_exe_check">Check this exe</string>
