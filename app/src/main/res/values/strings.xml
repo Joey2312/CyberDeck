@@ -403,6 +403,7 @@
     <string name="winlator_play">Play with Winlator</string>
     <string name="winlator_missing">Install Winlator Cmod first. Its download page is opening.</string>
     <string name="winlator_outside_download">Winlator can only reach games inside %1$s (its D: drive). Move the game folder there.</string>
+    <string name="winlator_mesa_own">This game has its own opengl32.dll, so Winlator will run it without Mesa.</string>
     <string name="winlator_failed">Could not start Winlator: %1$s</string>
     <string name="games_add_failed">Could not add this game to the library.</string>
     <string name="games_add_unreachable">This location is not available in the session</string>

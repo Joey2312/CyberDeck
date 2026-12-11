@@ -115,6 +115,24 @@ object WinComponents {
         return Component(VCREDIST_ARM64, "Microsoft Visual C++ 2015-2022 ARM64 runtime 14.44.35211 (registry entries only)", "Microsoft", "ready", emptyList(), steps)
     }
 
+    const val MESA = "mesa_dist_win"
+    private const val MESA_ZIP = "https://github.com/Joey2312/CyberDeck/releases/download/mesa-26.3.1/mesa-dist-win-26.3.1.zip"
+
+    /** mesa-dist-win's Windows opengl32 (llvmpipe/zink) for one game, from CyberDeck's own repack of the unchanged MSVC DLLs. */
+    internal fun builtInMesa(): Component {
+        fun step(action: String, vararg pairs: Pair<String, String>) =
+            Step(action, JSONObject().put("action", action).apply { pairs.forEach { (k, v) -> put(k, v) } })
+        return Component(MESA, "Mesa 26.3.1 OpenGL for Windows (mesa-dist-win, MIT): replaces opengl32 for this game. " +
+            "Try it only when an OpenGL game draws wrongly; the usual path is faster.", "pal1000/mesa-dist-win", "ready", emptyList(), listOf(
+            step("download_archive", "url" to MESA_ZIP, "file_checksum" to "2f015b538e057b1e51daf6e8b3842b62"),
+            step("copy_dll", "file_name" to "*.dll", "dest" to "system32"),
+            step("copy_dll", "file_name" to "*.dll", "dest" to "syswow64"),
+            step("override_dll", "dll" to "opengl32"),
+        ))
+    }
+
+    fun storeDir(context: Context, id: String): File = File(LinuxRuntime.rootDir(context), "$STORE/$id")
+
     private fun parse(body: String): List<Component>? {
         return try {
             val arr = JSONObject(body).getJSONArray("components")
@@ -131,7 +149,7 @@ object WinComponents {
                     o.optString("snapshot"), o.optInt("revision", 0).coerceAtLeast(0),
                 )
             }
-            if (listed.any { it.name == VCREDIST_ARM64 }) listed else listed + builtInArm64Runtime()
+            listed + listOf(builtInArm64Runtime(), builtInMesa()).filter { b -> listed.none { it.name == b.name } }
         } catch (e: Exception) {
             Log.w(TAG, "catalog: $e"); null
         }

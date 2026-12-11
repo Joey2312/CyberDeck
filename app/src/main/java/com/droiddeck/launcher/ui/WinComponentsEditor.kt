@@ -171,7 +171,10 @@ internal fun WinComponentsDialog(
             busyId = id; reverting = true; progress = null
             selection = WinComponents.Selection(selection.auto, selection.user + (id to false))
             coroutine.launch {
-                withContext(Dispatchers.IO) { WinComponents.setUser(context, appKey, id, false) }
+                withContext(Dispatchers.IO) {
+                    WinComponents.setUser(context, appKey, id, false)
+                    if (id == WinComponents.MESA) gameDir?.let { com.droiddeck.launcher.Winlator.dropMesa(context, it) }
+                }
                 busyId = null; reverting = false
             }
             return

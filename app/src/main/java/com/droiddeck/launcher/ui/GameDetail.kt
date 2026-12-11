@@ -772,7 +772,7 @@ private fun GameMoreMenu(g: Library.SteamGame, a: FrontEndActions) {
             var lead: FocusRequester? = first
             fun take(): FocusRequester? = lead.also { lead = null }
             if (g.library == Library.ADDED) g.gameFiles?.takeIf { it.isDirectory }?.let { dir ->
-                MenuItem(stringResource(R.string.winlator_play), checked = false, focusRequester = take()) { open = false; com.droiddeck.launcher.Winlator.play(ctx, dir, g.name) }
+                MenuItem(stringResource(R.string.winlator_play), checked = false, focusRequester = take()) { open = false; com.droiddeck.launcher.Winlator.play(ctx, dir, g.name, g.profileKey) }
             }
             g.gameFiles?.takeIf { it.isDirectory }?.let { dir -> MenuItem(stringResource(R.string.games_files), checked = false, focusRequester = take()) { open = false; a.onBrowseFiles(dir) } }
             g.protonPrefix?.takeIf { it.isDirectory }?.let { dir -> MenuItem(stringResource(R.string.games_prefix), checked = false, focusRequester = take()) { open = false; a.onBrowseFiles(dir) } }

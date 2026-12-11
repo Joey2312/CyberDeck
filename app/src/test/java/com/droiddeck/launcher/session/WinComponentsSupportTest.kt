@@ -39,6 +39,17 @@ class WinComponentsSupportTest {
             "HKLM\\Software\\Wow6432Node\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\arm64"), c.steps.map { it.str("key") }.toSet())
     }
 
+    @Test fun builtInMesaInstallsFromCyberDecksZipIntoBothArchesWithAnOverride() {
+        val c = WinComponents.builtInMesa()
+        assertEquals(Support.READY, support(c))
+        val download = c.steps.single { it.action == "download_archive" }
+        assertEquals(true, download.str("url").startsWith("https://github.com/Joey2312/CyberDeck/releases/download/"))
+        assertEquals(32, download.str("file_checksum").length)
+        assertEquals(setOf("system32", "syswow64"), c.steps.filter { it.action == "copy_dll" }.map { it.str("dest") }.toSet())
+        assertEquals("opengl32", c.steps.single { it.action == "override_dll" }.str("dll"))
+        assertEquals("26.3.1", Regex("""\b(\d+\.\d+(\.\d+)*)\b""").find(c.description)?.value)
+    }
+
     @Test fun installerWrappersInstallHere() {
         assertEquals(Support.READY, support(component("vcredist2022",
             step("install_exe", "url" to "$base/vcredist2022__VC_redist.x86.exe", "file_name" to "VC_redist.x86.exe"),
